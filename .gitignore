@@ -1,4 +1,4 @@
-.env,
-.env.local,
-*.pem, 
+.env
+.env.local
+*.pem
 secrets.json
