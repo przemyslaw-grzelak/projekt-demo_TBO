@@ -1,0 +1,19 @@
+name: Demo Bezpiecznych Sekretow
+on: [push]
+
+permissions:
+  contents: read
+
+jobs:
+  test-sekretu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobranie kodu
+        uses: actions/checkout@v4
+
+      - name: Test maskowania w logach
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
+        run: |
+          echo "Proba wypisania tajnego klucza: $API_KEY"
+          python3 app.py
